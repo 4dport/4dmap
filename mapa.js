@@ -4,7 +4,7 @@ if (/\sQQ|micromessenger/i.test(navigator.userAgent.toLowerCase())){
 	全遮板.innerHTML = '請以瀏覽器啓視';
 	document.body.appendChild(全遮板);
 }
-import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.19.0/dist/maplibre-gl.mjs';
+import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.20.0/dist/maplibre-gl.mjs';
 import { getSubsolarPoint, TerminatorLayer } from './layer-terminator.js';
 import { 轉瓦內字 } from './cvt/cc.js?g=b';
 import { Orienting, RouteNavigation } from './nav.js?t=4';
@@ -159,7 +159,7 @@ function 天色(m){
 	m.setSky({"sky-color":"hsl(197, 71%, "+String(13+亮度)+"%)", "horizon-color":"hsl(213, 76%, "+String(15+亮度)+"%)"});
 }
 lmap.on('style.load', () => {
-	let 昏旦 = new TerminatorLayer({updateInterval: 30000});
+	let 昏旦 = new TerminatorLayer({createTileMesh: maplibregl.createTileMesh, updateInterval: 30000});
 	const layers = lmap.getStyle().layers;
 	const firstSymbol = layers.find(layer => layer.type === "symbol");
 	lmap.addLayer(昏旦, firstSymbol?.id);
