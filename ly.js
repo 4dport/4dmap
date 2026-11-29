@@ -84,7 +84,7 @@ const 路寬 = {"馳道緣":["interpolate",["exponential", 1.5],["zoom"],
 	], "軌內":["interpolate",["exponential", 1.3],["zoom"],
 		12,2, 20,6
 	], "軌外":["interpolate",["exponential", 1.3],["zoom"],
-		12,3, 20,7
+		9.9,1, 10,3, 12,3, 20,7
 	]};
 const 共樣式 = {
 	鄉點:{
@@ -331,7 +331,7 @@ const 諸層 = [{
 	id: "hills", type: "hillshade",
 	source: "hillshadeSource",
 	layout: {visibility: "visible"},
-	paint: {"hillshade-shadow-color": "#473B2422"}
+	paint: {"hillshade-shadow-color": "hsla(39,33%,21%,0.1)"}
 },{
 	"id": "沙", "type": "fill",
 	"source": "開放免費地圖", "source-layer": "landcover",
@@ -365,7 +365,7 @@ const 諸層 = [{
 	"filter": ["==",["get", "class"],"wood"],
 	"paint": {
 		"fill-color": "#21A675",
-		"fill-opacity": 0.2,
+		"fill-opacity": 0.1,
 		"fill-outline-color": "hsla(0,0%,0%,0.03)",
 		// "fill-pattern": "maplibre:park_11"
 	}
@@ -1094,7 +1094,8 @@ const 諸層 = [{
 	],
 	"layout": {"line-join": "round"},
 	"paint": {
-		"line-color": 色["長途軌"], "line-opacity": 0.9,
+		"line-color": 色["長途軌"],
+		"line-opacity": ["interpolate",["linear"],["zoom"], 5,0.2, 8,0.9],
 		"line-width": 路寬["軌外"]
 	}
 },{
@@ -1111,8 +1112,9 @@ const 諸層 = [{
 	],
 	"layout": {"line-join": "round"},
 	"paint": {
-		"line-color": 色["軌間"],
-		"line-dasharray": [3, 3],
+		"line-color": ["step",["zoom"], 色["長途軌"], 10, 色["軌間"]],
+		"line-opacity": ["interpolate",["linear"],["zoom"], 5,0.2, 8,1],
+		"line-dasharray": ["step",["zoom"], ["literal",[0.2,8]], 10, ["literal",[3,3]]],
 		"line-width": 路寬["軌內"]
 	}
 },{
