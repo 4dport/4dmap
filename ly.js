@@ -41,7 +41,7 @@ const 隸書 = ["漢文隸書","隶书"];
 const 語文候補列 = ["coalesce", ["get","name:zh-Hant"],["get","name:zh"],["get","name:ko-Hani"],["get","name"],["get","name:ja"]];
 const 色 = {"馳道":["interpolate",["linear"],["zoom"],15,"#fc8",17,"hsl(211, 30%, 55%)"], "幹路":"hsl(211, 30%, 65%)", "一級路":"hsl(208, 24%, 70%)", "二級路":"hsl(208, 15%, 70%)", "三級路":["interpolate",["linear"],["zoom"],11,"hsl(208, 0%, 70%)",13,"hsl(208, 15%, 70%)"], "局域路":"hsl(208, 15%, 90%)", "巷":"#fff", "步道": "hsl(30, 35%, 73%)",
 	"馳道緣":["interpolate",["linear"],["zoom"],15,"#e9ac77",17,"hsl(8, 72%, 60%)"], "幹路緣":["interpolate",["linear"],["zoom"],7,"hsl(8, 0%, 69%)",8,"hsl(8, 72%, 69%)"], "一二三級路緣":"hsl(211, 30%, 45%)", "局域路緣":"hsl(208, 5%, 70%)", "巷緣": "#cfcdca",
-	"邑軌":"#bbb", "長途軌":["case",[">=",["get","最高速"],200],"#401","#555"], "軌間":"#fff",
+	"邑軌":"#bbb", "長途軌":["case",["any",[">=",["get","最高速"],200],["get","高速"]],"#401","#555"], "軌間":"#fff",
 	"國界粗綫":"hsl(270,70%,66%)", "國界中心綫":"#c19", "政區界綫":"hsl(270,70%,36%)",
 	"郡縣名":"#000", "鄉村名":"#111", "水名":"rgb(0, 10, 154)"//#495e91
 };
@@ -475,7 +475,7 @@ const 諸層 = [{
 },{
 	"id": "隧-鐵路-長途", "type": "line",
 	"source": "補鐵路", "source-layer": "rail_track",
-	"minzoom": 5,
+	"minzoom": 11,
 	"filter": ["all",
 		// ["match",["geometry-type"],["LineString", "MultiLineString"], true, false],
 		// ["==", ["get", "class"], "rail"],
@@ -493,7 +493,7 @@ const 諸層 = [{
 },{
 	"id": "隧-鐵路-長途虛綫", "type": "line",
 	"source": "補鐵路", "source-layer": "rail_track",
-	"minzoom": 5,
+	"minzoom": 11,
 	"filter": ["all",
 		// ["match",["geometry-type"],["LineString", "MultiLineString"], true, false],
 		// ["==", ["get", "class"], "rail"],
@@ -1090,7 +1090,7 @@ const 諸層 = [{
 		// ["!",["has", "service"]],
 		// ["match",["get", "brunnel"],["bridge", "tunnel"], false, true]
 		["!",["has", "服務"]],
-		["match",["get", "橋隧"],["橋", "隧"], false, true]
+		["step",["zoom"], true, 11, ["match",["get", "橋隧"],["橋", "隧"], false, true]]
 	],
 	"layout": {"line-join": "round"},
 	"paint": {
@@ -1107,7 +1107,7 @@ const 諸層 = [{
 		// ["!",["has", "service"]],
 		// ["match",["get", "brunnel"],["bridge", "tunnel"], false, true]
 		["!",["has", "服務"]],
-		["match",["get", "橋隧"],["橋", "隧"], false, true]
+		["step",["zoom"], true, 11, ["match",["get", "橋隧"],["橋", "隧"], false, true]]
 	],
 	"layout": {"line-join": "round"},
 	"paint": {
@@ -2377,7 +2377,7 @@ function 填層(){
 },{
 	"id": "橋"+String(l)+"鐵路-長途", "type": "line",
 	"source": "補鐵路", "source-layer": "rail_track",
-	"minzoom": 5,
+	"minzoom": 11,
 	"filter": /*["all",
 		["match",["geometry-type"],["LineString", "MultiLineString"], true, false],
 		["==", ["get", "class"], "rail"],
@@ -2393,7 +2393,7 @@ function 填層(){
 },{
 	"id": "橋"+String(l)+"鐵路-長途虛綫", "type": "line",
 	"source": "補鐵路", "source-layer": "rail_track",
-	"minzoom": 5,
+	"minzoom": 11,
 	"filter": /*["all",
 		["match",["geometry-type"],["LineString", "MultiLineString"], true, false],
 		["==", ["get", "class"], "rail"],
