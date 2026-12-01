@@ -131,10 +131,6 @@ const lmap = new maplibregl.Map({
 			}
 		},
 		layers: 諸層,
-		terrain: {
-			source: 'terrainSource',
-			exaggeration: 1
-		},
 		// light: {"anchor": "map", "color": "#fff", "position": [1.4, -180, 90], "intensity": 0.1},
 		sky: {"sky-color":"hsl(197, 71%, 63%)", "horizon-color":"hsl(213, 76%, 65%)", "atmosphere-blend": 0.25},
 		projection: {"type": "globe"},
@@ -186,6 +182,15 @@ lmap.addControl(
 		exaggeration: 1
 	})
 );
+lmap.on('pitch', () => {
+	const 傾角 = lmap.getPitch();
+	var 凸度 = Math.min(1, (傾角-10)/ 20);
+	if (凸度 > 0){
+		lmap.setTerrain({source: 'terrainSource', exaggeration: 1 + 凸度});
+	} else {
+		lmap.setTerrain(null);
+	}
+});
 const 朝向 = new Orienting(lmap, maplibregl);
 lmap.setTransformRequest((url, resourceType) => {
 	if (url.startsWith('https://tiles.openfreemap.org/') && resourceType === 'Tile') {
