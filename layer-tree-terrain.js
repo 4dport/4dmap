@@ -7,17 +7,17 @@ export function addTreeTerrainLayer(lmap, maplibregl) {
     return;
   }
 
-  const TOTAL_MAX = 10000;   // 视野内树数上限
+  const TOTAL_MAX = 10000;   // 数量
   const ROW_SPACING_M = 8; // 树排间距（米）
   const GRID_M = 12;         // 网格树距（米）
   const JITTER_M = 3;       // 每棵树极坐标随机偏移最大距离（米）
   const VARIANTS = 3;       // 树模型变体数
 
- const MODEL_URLS = [
-  'models/tree-eztree-oak.glb?v=2',
-  'models/tree-eztree-ash.glb?v=2',
-  'models/tree-eztree-pine.glb?v=2'
-];
+  const MODEL_URLS = [
+    'models/tree-eztree-oak.glb?v=5',
+    'models/tree-eztree-ash.glb?v=5',
+    'models/tree-eztree-pine.glb?v=5'
+  ];
 
   let treeData = [];
   let grownCells = new Set();   // 已长过树的格子key = "gx,gy"
@@ -75,6 +75,7 @@ export function addTreeTerrainLayer(lmap, maplibregl) {
   }
 
   const TILE_EXTENT = 8192;
+  let lastTerrainEnabled = null;
   let lastCoverage = null;
   let lastTreeData = null;
   let lastExaggeration = null;
@@ -102,6 +103,24 @@ export function addTreeTerrainLayer(lmap, maplibregl) {
   }
 
   function updateTerrainHeights() {
+    const terrainOptions = lmap.getTerrain();
+    const terrainEnabled = terrainOptions != null;
+    if (!terrainEnabled) {
+      if (lastTerrainEnabled === false && treeData === lastTreeData) return false;
+      lastTerrainEnabled = false;
+      lastCoverage = null;
+      lastTreeData = treeData;
+      lastExaggeration = null;
+      lastMeshSize = null;
+      let changed = false;
+      for (const tree of treeData) {
+        tree.terrainSampler = null;
+        tree.exaggeration = null;
+        tree.terrainMeshSize = null;
+        if (tree.elev !== 0) { tree.elev = 0; changed = true; }
+      }
+      return changed;
+    }
     const terrain = lmap.terrain;
     if (!terrain?.getCoverageIndex && lmap.getTerrain() && !warnedTerrainAPI) {
       warnedTerrainAPI = true;
@@ -110,10 +129,11 @@ export function addTreeTerrainLayer(lmap, maplibregl) {
     const meshSize = terrain?.meshSize;
     const usableMesh = Number.isInteger(meshSize) && meshSize > 0;
     const coverage = usableMesh ? terrain?.getCoverageIndex?.() ?? null : null;
-    const exaggeration = terrain?.exaggeration ?? 1;
-    if (coverage === lastCoverage && treeData === lastTreeData &&
+    const exaggeration = terrain?.exaggeration ?? terrainOptions.exaggeration ?? 1;
+    if (lastTerrainEnabled === true && coverage === lastCoverage && treeData === lastTreeData &&
         exaggeration === lastExaggeration && meshSize === lastMeshSize) return false;
 
+    lastTerrainEnabled = true;
     lastCoverage = coverage;
     lastTreeData = treeData;
     lastExaggeration = exaggeration;
@@ -146,7 +166,7 @@ export function addTreeTerrainLayer(lmap, maplibregl) {
       tree.terrainSampler = sampler;
       tree.exaggeration = exaggeration;
       tree.terrainMeshSize = meshSize;
-      const sample = sampler
+      const sample = exaggeration === 0 ? 0 : sampler
         ? sampleTerrainTriangle(sampler, x, y, meshSize) * exaggeration
         : null;
       const elev = Number.isFinite(sample) ? sample : null;
@@ -164,8 +184,19 @@ export function addTreeTerrainLayer(lmap, maplibregl) {
       loader.load(url,
         g => {
           const meshes = [];
+          g.scene.updateMatrixWorld(true);
           g.scene.traverse(o => {
-            if (o.isMesh) meshes.push({ geometry: o.geometry, material: o.material });
+            if (!o.isMesh) return;
+            const geometry = o.geometry.clone().applyMatrix4(o.matrixWorld);
+            const materials = Array.isArray(o.material) ? o.material : [o.material];
+            for (const material of materials) {
+              if (material.alphaTest > 0) {
+                material.transparent = false;
+                material.depthWrite = true;
+                material.side = THREE.DoubleSide;
+              }
+            }
+            meshes.push({ geometry, material: o.material });
           });
           resolve({ meshes });
         },
@@ -477,7 +508,6 @@ export function addTreeTerrainLayer(lmap, maplibregl) {
           : (args.defaultProjectionData ? args.defaultProjectionData.mainMatrix : args.projectionMatrix);
         const m = new THREE.Matrix4().fromArray(mm);
         const horizontalUnit = originMerc.meterInMercatorCoordinateUnits();
-      
         const heightUnit = viewCenter.meterInMercatorCoordinateUnits();
         const l = new THREE.Matrix4()
           .makeTranslation(renderMerc.x, renderMerc.y, 0)
@@ -502,6 +532,10 @@ export function addTreeTerrainLayer(lmap, maplibregl) {
     }
     lmap.on('idle', scheduleGrow);
     lmap.on('moveend', scheduleGrow);
+    lmap.on('terrain', () => {
+      lastTerrainEnabled = null;
+      lmap.triggerRepaint();
+    });
 
     // 初始长一次
     growTreesInView();
