@@ -38,6 +38,7 @@ const 臺灣外圍 = [[121,25.7],[118.8,23.6],[119.6,21.5],[121.7,21.5],[122.6,2
 const 黑體 = ["Noto Sans CJK KR","等线","微軟正黑體","黑体"];
 const 膚廓體 = ["南監體","統刊朙","Noto Serif CJK KR","宋体"];
 const 隸書 = ["漢文隸書","隶书"];
+const 地名大字體 = ["汉仪文瀚永乐大典 S","AR KaiU30 MD","楷体","Open Sans Regular","Noto Serif CJK KR"];
 const 語文候補列 = ["coalesce", ["get","name:zh-Hant"],["get","name:zh"],["get","name:ko-Hani"],["get","name"],["get","name:ja"]];
 const 色 = {"馳道":["interpolate",["linear"],["zoom"],15,"#fc8",17,"hsl(211, 30%, 55%)"], "幹路":"hsl(211, 30%, 65%)", "一級路":"hsl(208, 24%, 70%)", "二級路":"hsl(208, 15%, 70%)", "三級路":["interpolate",["linear"],["zoom"],11,"hsl(208, 0%, 70%)",13,"hsl(208, 15%, 70%)"], "局域路":"hsl(208, 15%, 90%)", "巷":"#fff", "步道": "hsl(30, 35%, 73%)",
 	"馳道緣":["interpolate",["linear"],["zoom"],15,"#e9ac77",17,"hsl(8, 72%, 60%)"], "幹路緣":["interpolate",["linear"],["zoom"],7,"hsl(8, 0%, 69%)",8,"hsl(8, 72%, 69%)"], "一二三級路緣":"hsl(211, 30%, 45%)", "局域路緣":"hsl(208, 5%, 70%)", "巷緣": "#cfcdca",
@@ -90,7 +91,7 @@ const 共樣式 = {
 	鄉點:{
 		layout: {
 			"text-field": ["step", ["zoom"], ["get", "實專名"], 10, ["concat",["get", "實專名"],["get", "通名"]]],
-			"text-font": ["step", ["zoom"], ["literal", 黑體], 12, ["literal", ["AR KaiU30 MD","楷体","Open Sans Regular","Arial Unicode MS Regular"]]],
+			"text-font": ["step", ["zoom"], ["literal", 黑體], 12, ["literal", 地名大字體]],
 			"text-size": ["interpolate", ["linear"], ["zoom"], 7,10, 10,12, 19,24],
 			"text-writing-mode": ["vertical"],
 			"text-allow-overlap": false,
@@ -106,7 +107,7 @@ const 共樣式 = {
 	縣點:{
 		layout: {
 			"text-field": ["step", ["zoom"], ["get", "實專名"], 8, ["concat",["get", "實專名"],["get", "通名"]]],
-			"text-font": ["step", ["zoom"], ["literal", 黑體], 10, ["literal", ["AR KaiU30 MD","楷体","Open Sans Regular","Arial Unicode MS Regular"]]],
+			"text-font": ["step", ["zoom"], ["literal", 黑體], 10, ["literal", 地名大字體]],
 			"text-size": ["interpolate", ["linear"], ["zoom"], 8,14, 16,26],
 			"text-max-width":9,
 			"text-writing-mode": ["vertical"],
@@ -139,7 +140,7 @@ const 共樣式 = {
 	國點:{
 		layout: {
 			"text-field": ["step", ["zoom"], ["get", "實專名"], 8, ["concat",["get", "實專名"],["get", "通名"]]],
-			"text-font": ["step", ["zoom"], ["literal", 黑體], 8, ["literal", ["AR KaiU30 MD","楷体","Open Sans Regular","Arial Unicode MS Regular"]]],
+			"text-font": ["step", ["zoom"], ["literal", 黑體], 8, ["literal", 地名大字體]],
 			"text-size": ["interpolate", ["linear"], ["zoom"], 4,14, 14,30],
 			"text-writing-mode": ["vertical"],
 			"text-allow-overlap": false,
@@ -242,7 +243,7 @@ const 共樣式 = {
 	海面:{
 		layout: {
 			"text-field": ["get", "轉換正名"],
-			"text-font": ["literal", ["行楷-简","華康玉刻仿宋 W6","隶书","Noto Serif CJK KR","Noto Serif CJK"]],
+			"text-font": ["literal", ["汉仪文瀚永乐大典 S","行楷-简","華康玉刻仿宋 W6","隶书","Noto Serif CJK KR","Noto Serif CJK"]],
 			"text-size": ["interpolate", ["linear"], ["zoom"], 4,15, 12,16, 14,20],
 			"text-writing-mode": ["vertical"],
 			"text-rotation-alignment": "map",// 隨圖轉
@@ -258,7 +259,7 @@ const 共樣式 = {
 	海底:{
 		layout: {
 			"text-field": ["get", "名"],
-			"text-font": ["literal", ["AR KaiU30 MD","楷体","行楷-简","華康玉刻仿宋 W6","隶书","Noto Serif CJK KR","Noto Serif CJK"]],
+			"text-font": ["literal", ["汉仪文瀚永乐大典 S","AR KaiU30 MD","楷体","行楷-简","華康玉刻仿宋 W6","隶书","Noto Serif CJK KR","Noto Serif CJK"]],
 			"text-size": ["interpolate", ["linear"], ["zoom"], 6,14, 13,20],
 			"text-writing-mode": ["vertical"],
 			"text-rotation-alignment": "map",// 隨圖轉
@@ -1495,7 +1496,7 @@ const 諸層 = [{
 		"symbol-placement": "line",
 		"symbol-spacing": 350,
 		"text-field": 語文候補列,
-		"text-font": ["literal", ["Times","行楷-简","AR KaiU30 MD","楷体","標楷體","南監體","統刊朙","Noto Serif CJK KR"]],
+		"text-font": ["literal", ["Times","汉仪敦煌当代唐楷 U","行楷-简","AR KaiU30 MD","楷体","標楷體","南監體","統刊朙","Noto Serif CJK KR"]],
 		"text-letter-spacing": 0.2,
 		"text-max-width": 5,
 		"text-size": ["interpolate", ["linear"], ["zoom"], 8,12, 10,16]
@@ -1511,7 +1512,7 @@ const 諸層 = [{
 	"filter": ["match",["geometry-type"],["MultiPoint", "Point"], true, false],
 	"layout": {
 		"text-field": 語文候補列,
-		"text-font": ["literal", ["Times","行楷-简","AR KaiU30 MD","楷体","標楷體","南監體","統刊朙","Noto Serif CJK KR"]],
+		"text-font": ["literal", ["Times","汉仪文瀚永乐大典 S","行楷-简","AR KaiU30 MD","楷体","標楷體","南監體","統刊朙","Noto Serif CJK KR"]],
 		"text-letter-spacing": 0.2,
 		"text-max-width": 9,
 		"text-size": ["interpolate",["linear"],["zoom"],
@@ -1533,7 +1534,7 @@ const 諸層 = [{
 		"symbol-placement": "line",
 		"symbol-spacing": 350,
 		"text-field": 語文候補列,
-		"text-font": ["Times","行楷-简","AR KaiU30 MD","楷体","標楷體","南監體","統刊朙","Noto Serif CJK KR"],
+		"text-font": ["Times","汉仪文瀚永乐大典 S","行楷-简","AR KaiU30 MD","楷体","標楷體","南監體","統刊朙","Noto Serif CJK KR"],
 		"text-letter-spacing": 0.2,
 		"text-max-width": 9,
 		"text-size": ["interpolate",["linear"],["zoom"],
@@ -1675,7 +1676,7 @@ const 諸層 = [{
 	"source-layer": "中國之省轄縣",
 	layout: {
 		"text-field": ["step", ["zoom"], ["get", "實專名"], 8, ["concat",["get", "實專名"],["get", "通名"]]],
-		"text-font": ["step", ["zoom"], ["literal", 黑體], 10, ["literal", ["AR KaiU30 MD","楷体","Open Sans Regular","Arial Unicode MS Regular"]]],
+		"text-font": ["step", ["zoom"], ["literal", 黑體], 10, ["literal", 地名大字體]],
 		"text-size": ["interpolate", ["linear"], ["zoom"], 5,12, 16,31],
 		"text-writing-mode": ["vertical"],
 		"text-allow-overlap": false,
@@ -1689,7 +1690,7 @@ const 諸層 = [{
 	"source-layer": "外國之直轄縣",
 	layout: {
 		"text-field": ["step", ["zoom"], ["get", "實專名"], 8, ["concat",["get", "實專名"],["get", "通名"]]],
-		"text-font": ["step", ["zoom"], ["literal", 黑體], 10, ["literal", ["AR KaiU30 MD","楷体","Open Sans Regular","Arial Unicode MS Regular"]]],
+		"text-font": ["step", ["zoom"], ["literal", 黑體], 10, ["literal", 地名大字體]],
 		"text-size": ["interpolate", ["linear"], ["zoom"], 5,13, 16,32],
 		"text-writing-mode": ["vertical"],
 		"text-allow-overlap": false,
@@ -1708,7 +1709,7 @@ const 諸層 = [{
 	"source-layer": "中國之郡",
 	layout: {
 		"text-field": ["step", ["zoom"], ["get", "簡稱"], 5, ["get", "實專名"], 7, ["concat",["get", "實專名"],["case",["any", ["==", ["get", "通名"], ""],["==", ["get", "通名"], "府"],["==", ["get", "通名"], "都"],["==", ["get", "通名"], "畿"]],"市",["==", ["get", "通名"], "地"],"地區",["==", ["get", "通名"], "邦"],"特區",["get", "通名"]]]],
-		"text-font": ["step", ["zoom"], ["literal", 黑體], 8, ["literal", ["AR KaiU30 MD","楷体","Open Sans Regular","Arial Unicode MS Regular"]]],
+		"text-font": ["step", ["zoom"], ["literal", 黑體], 8, ["literal", 地名大字體]],
 		"text-size": ["interpolate", ["linear"], ["zoom"], 4,14, 14,30],
 		"text-max-width":9,
 		"text-writing-mode": ["vertical"],
@@ -1723,7 +1724,7 @@ const 諸層 = [{
 	"source-layer": "普通國之郡",
 	layout: {
 		"text-field": ["step", ["zoom"], ["get", "實專名"], 7, ["concat",["get", "實專名"],["get", "通名"]]],
-		"text-font": ["step", ["zoom"], ["literal", 黑體], 8, ["literal", ["AR KaiU30 MD","楷体","Open Sans Regular","Arial Unicode MS Regular"]]],
+		"text-font": ["step", ["zoom"], ["literal", 黑體], 8, ["literal", 地名大字體]],
 		"text-size": ["interpolate", ["linear"], ["zoom"], 4,14, 14,30],
 		"text-max-width":9,
 		"text-writing-mode": ["vertical"],
@@ -1738,7 +1739,7 @@ const 諸層 = [{
 	"source-layer": "大國之郡",
 	layout: {
 		"text-field": ["step", ["zoom"], ["get", "實專名"], 7, ["concat",["get", "實專名"],["get", "通名"]]],
-		"text-font": ["step", ["zoom"], ["literal", 黑體], 8, ["literal", ["AR KaiU30 MD","楷体","Open Sans Regular","Arial Unicode MS Regular"]]],
+		"text-font": ["step", ["zoom"], ["literal", 黑體], 8, ["literal", 地名大字體]],
 		"text-size": ["interpolate", ["linear"], ["zoom"], 4,14, 14,30],
 		"text-max-width":9,
 		"text-writing-mode": ["vertical"],
@@ -1983,7 +1984,7 @@ const 諸層 = [{
 	"source":"公海和南極", "source-layer": "南極自然地點",
 	"layout": {
 		"text-field": ["get", "中文名"],
-		"text-font": ["step", ["zoom"], ["literal", 黑體], 10, ["literal", ["AR KaiU30 MD","楷体","Open Sans Regular","Arial Unicode MS Regular"]]],
+		"text-font": ["step", ["zoom"], ["literal", 黑體], 10, ["literal", 地名大字體]],
 		"text-size": ["interpolate", ["linear"], ["zoom"], 3,12, 15,20],
 		"text-writing-mode": ["vertical"],
 		"text-rotation-alignment": "map",// 隨圖轉
