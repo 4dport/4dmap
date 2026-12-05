@@ -669,7 +669,7 @@ const 諸層 = [{
 		["match",["get", "class"],["primary","secondary","tertiary","trunk"], true, false],
 		["==", ["get", "ramp"], 1]
 	],
-	"layout": {"line-join": "round"},
+	"layout": {"line-cap": "round", "line-join": "round"},
 	"paint": {
 		"line-color": 色["一級路"],
 		"line-width": 路寬["聮"]
@@ -682,7 +682,7 @@ const 諸層 = [{
 		["==",["get", "class"], "tertiary"],
 		["!=", ["get", "ramp"], 1]
 	],
-	"layout": {"line-join": "round"},
+	"layout": {"line-cap": "round", "line-join": "round"},
 	"paint": {
 		"line-color": 色["三級路"],
 		"line-width": 路寬["三級"]
@@ -695,7 +695,7 @@ const 諸層 = [{
 		["==",["get", "class"], "secondary"],
 		["!=", ["get", "ramp"], 1]
 	],
-	"layout": {"line-join": "round"},
+	"layout": {"line-cap": "round", "line-join": "round"},
 	"paint": {
 		"line-color": 色["二級路"],
 		"line-width": 路寬["二級"]
@@ -708,7 +708,7 @@ const 諸層 = [{
 		["==",["get", "class"], "primary"],
 		["!=", ["get", "ramp"], 1]
 	],
-	"layout": {"line-join": "round"},
+	"layout": {"line-cap": "round", "line-join": "round"},
 	"paint": {
 		"line-color": 色["一級路"],
 		"line-width": 路寬["一級"]
@@ -721,7 +721,7 @@ const 諸層 = [{
 		["==",["get", "class"], "trunk"],
 		["!=", ["get", "ramp"], 1]
 	],
-	"layout": {"line-join": "round"},
+	"layout": {"line-cap": "round", "line-join": "round"},
 	"paint": {
 		"line-color": 色["幹路"],
 		"line-width": 路寬["幹"]
@@ -748,7 +748,7 @@ const 諸層 = [{
 		["==",["get", "class"], "motorway"],
 		["==", ["get", "ramp"], 1]
 	],
-	"layout": {"line-join": "round"},
+	"layout": {"line-cap": "round", "line-join": "round"},
 	"paint": {
 		"line-color": 色["馳道"],
 		"line-width": 路寬["聮"]
@@ -761,7 +761,7 @@ const 諸層 = [{
 		["==",["get", "class"], "motorway"],
 		["!=", ["get", "ramp"], 1]
 	],
-	"layout": {"line-join": "round"},
+	"layout": {"line-cap": "round", "line-join": "round"},
 	"paint": {
 		"line-color": 色["馳道"],
 		"line-width": 路寬["馳"]
