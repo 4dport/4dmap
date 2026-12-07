@@ -1,6 +1,5 @@
 export const 基礎字對倭=`䀋	鹽
 塩	鹽
-万	萬
 与	與
 両	兩
 乱	亂
@@ -328,4 +327,5 @@ export const 基礎字對倭=`䀋	鹽
 黄	黃
 黒	黑
 黙	默
-齢	齡`.split('\n').map(條=>條.split('	'));
+齢	齡
+栃	櫔`.split('\n').map(條=>條.split('	'));
