@@ -72,8 +72,7 @@ const 前後文丙 = `
 合阳	郃陽
 ^彬县	邠縣
 旬阳	洵陽
-玉林	鬱林
-`;// 部分地名
+玉林	鬱林`;// 部分地名
 export const 詞表 = (前後文甲.trim() + 前後文乙 + 前後文丙).split('\n').map(條=>{
 	var c = 條.split('	');
 	if (c[0].includes('('))  c[0] = new RegExp(c[0], 'g');
