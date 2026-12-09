@@ -345,10 +345,27 @@ const 諸層 = [{
 	"id": "水", "type": "fill",
 	"source": "開放免費地圖", "source-layer": "water",
 	"filter": ["all",
-		["!=", ["get", "intermittent"], 1],
+		["!=", ["get", "intermittent"], 1]
+	],
+	"paint": {
+		"fill-color": "#AECFE2",
+		"fill-opacity": ["case", ["==", ["get", "brunnel"], "tunnel"], 0.3, 1]
+	}
+},{
+	"id": "綫狀川", "type": "line",
+	"source": "開放免費地圖", "source-layer": "waterway",
+	"filter": ["all",
+		["==", ["get", "class"], "river"],
 		["!=", ["get", "brunnel"], "tunnel"]
 	],
-	"paint": {"fill-color": "#AECFE2"}
+	"layout": {"line-cap": "round"},
+	"paint": {
+		"line-color": "#AECFE2",
+		"line-width": ["interpolate",["exponential", 1.2],["zoom"],
+			10,0.8, 20,6
+		],
+		"line-dasharray": ["case", [">", ["get", "intermittent"], 0], ["literal",[4, 2]], ["literal",[1, 0]]]
+	}
 },{
 	"id": "草", "type": "fill",
 	"source": "開放免費地圖", "source-layer": "landcover",
