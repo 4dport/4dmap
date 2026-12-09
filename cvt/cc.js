@@ -5,6 +5,7 @@ import { 基礎字對 } from './Characters.js';
 import { 基礎字對倭 } from './CharactersJP.js';
 import { 逕轉一對多字對,微調字對 } from './Finetunes.js'
 import { 詞表 } from './詞表.js';
+import { 坐標條件表 } from './據坐標轉字表.js';
 const 濾類 = [
 	[/发/g,["beauty","hairdresser_supply","hairdresser"],"髮","發"],
 	[/面/g,["restaurant","food_court","bakery","fast_food"],"麵","面"],
@@ -28,7 +29,27 @@ function 微調(str){
 	return 括號轉全形(str.split('').map(c => 字映射.get(c) || c).join(''));
 }
 const 經緯盈朒 = {"䣊":0.1, "村":0.15, "町":0.15, "鄼":0.3, "鄉":0.4, "鎮":0.4, "區":0.8, "縣":1.2, "市":1.2, "州":2.5, "郡":2.4};
-function 檢坐標(點, 範圍){
+function 轉坐標(z, x, y){
+	const R = 6378137.0;
+	const WORLD_HALF = Math.PI * R;
+	const tileCount = 1 << z;
+	const tileSizeM = (2 * WORLD_HALF) / tileCount;
+	const westM = -WORLD_HALF + x * tileSizeM;
+	const eastM = westM + tileSizeM;
+	const northM = WORLD_HALF - y * tileSizeM;
+	const southM = northM - tileSizeM;
+	function mercatorToLonLat(mx, my) {
+		const lon = mx / R;
+		const lat = 2 * Math.atan(Math.exp(my / R)) - Math.PI / 2;
+		return [lon * 180 / Math.PI, lat * 180 / Math.PI];
+	}
+	// const [westLon, northLat] = mercatorToLonLat(westM, northM);
+	// const [eastLon, southLat] = mercatorToLonLat(eastM, southM);
+	const [centerLon, centerLat] = mercatorToLonLat((westM + eastM) / 2, (northM + southM) / 2);
+	// return { centerLon, centerLat, westLon, eastLon, northLat, southLat };
+	return [centerLon, centerLat];
+}
+function 坐標在內(點, 範圍){
 	if (範圍.includes(')')){
 		// 多邊形
 		return true;
@@ -36,21 +57,32 @@ function 檢坐標(點, 範圍){
 		let 範圍值列 = 範圍.split(',').map(x=>x.trim());
 		範圍值列[0] = Number(範圍值列[0]); 範圍值列[1] = Number(範圍值列[1]);
 		範圍值列[2] = isNaN(範圍值列[2]) ? (經緯盈朒[範圍值列[2]] || 0.5) : Number(範圍值列[2]);
-		if (點[0] >= 範圍值列[0] - 範圍值列[2] && 点[0] <= 範圍值列[0] + 範圍值列[2] && 点[1] >= 範圍值列[1] - 範圍值列[2] && 点[1] <= 範圍值列[1] + 範圍值列[2])
+		if (點[0] >= 範圍值列[0] - 範圍值列[2] && 點[0] <= 範圍值列[0] + 範圍值列[2] && 點[1] >= 範圍值列[1] - 範圍值列[2] && 點[1] <= 範圍值列[1] + 範圍值列[2])
 			return true;
 		else return false;
 	} else {
-		const 範圍值 = 範圍.split('\s+').map(x=>Number(x));
-		if (點[0] >= 範圍值[0] && 点[0] <= 範圍值[1] && 点[1] >= 範圍值[2] && 点[1] <= 範圍值[3])
+		const 範圍值 = 範圍.split(/\s+/).map(x=>Number(x));
+		if (點[0] >= 範圍值[0] && 點[0] <= 範圍值[1] && 點[1] >= 範圍值[2] && 點[1] <= 範圍值[3])
 			return true;
 		else return false;
 	}
 }
-function 轉地名(徵){
+function 轉地名(徵, _zxy){
 	const 屬性彙 = 徵.properties;
 	// 據坐標轉詞
-	if (typeof 徵._vectorTileFeature !== 'undefined')
-		console.log(徵._vectorTileFeature.toGeoJSON());
+	if (_zxy[1] > 8){
+		const 坐標 = 轉坐標(_zxy[1], _zxy[2], _zxy[3]);
+		for (const 條 of 坐標條件表){
+			if ((['內','内'].indexOf(條[3])>=0 && 坐標在內(坐標, 條[2])) || (條[3]=='外' && !坐標在內(坐標, 條[2]))){
+				for (const 名文 of ["name:zh","name"]){
+					if (typeof 屬性彙[名文] ==='string'){
+						屬性彙[名文] = 屬性彙[名文].replace(條[0], 條[1]);
+						break;
+					}
+				}
+			}
+		}
+	}
 	// 據詞表轉詞
 	if (typeof 屬性彙["name:zh-Hant"] !=='string')
 		for (const 名文 of ["name:zh","name"]){
@@ -91,7 +123,8 @@ export async function 轉瓦內字(url){
 				feature: (index) => {
 					const feature = layer.feature(index);
 					if (feature.properties) {
-						轉地名(feature);//, feature.geometry
+						const _zxy = url.match(/\/(\d+)\/(\d+)\/(\d+)\.pbf$/).map(Number);
+						轉地名(feature, _zxy);//, feature.geometry
 					}
 					return feature;
 				}
