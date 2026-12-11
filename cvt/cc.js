@@ -9,7 +9,7 @@ import { 坐標條件表 } from './據坐標轉字表.js';
 const 濾類 = [
 	[/发/g,["beauty","hairdresser_supply","hairdresser"],"髮","發"],
 	[/面/g,["restaurant","food_court","bakery","fast_food"],"麵","面"],
-	[/谷/g,["restaurant","food_court","bakery","fast_food"],"穀","谷"],
+	[/(?<![府平甘同景太上红紅鹿雲漆渋澁澀涩磯宗富涌守塩鹽熊深越瀬瀨岡小刈読讀北ケ曼]|世田|小千)谷(?![山城])/g,["restaurant","food_court","bakery","fast_food"],"穀","谷"],
 	[/咸(?![阳宁安丰镜兴州郡平新顺亨])/g,["restaurant","food_court","bakery","fast_food","beverages","cafe"],"鹹","咸"]
 ];
 function 括號轉全形(str){
