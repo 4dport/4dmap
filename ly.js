@@ -405,11 +405,9 @@ const 諸層 = [{
 		"line-opacity": ["interpolate",["linear"],["zoom"], 15,0, 17,0.4]
 	}
 },{
-	"id": "海底地形", "type": "color-relief", "source": "海底高程", "maxzoom": 9,
-	"paint": {'color-relief-color': [
-			'interpolate',
-			['linear'],
-			['elevation'],
+	"id": "海底地形", "type": "color-relief", "source": "海底高程", "maxzoom": 11,
+	"paint": {
+		"color-relief-color": ['interpolate',['linear'],['elevation'],
 			-30000,'rgba(0,0,200,0)',
 			-12000,'hsla(242, 100%, 20%, 0.6)',
 			-3000,'hsla(222, 100%, 40%, 0.6)',
@@ -437,7 +435,8 @@ const 諸層 = [{
 			// 3135.29-3500, 'hsl(18, 99%, 53%)',
 			// 3317.65-3500, 'hsl(6, 91%, 50%)',
 			// 3500-3500, 'hsl(358, 96%, 43%)'
-		]
+		],
+		"color-relief-opacity": ["interpolate",["linear"],["zoom"], 9,1, 11,0]
 	}
 },{
 	"id": "冰", "type": "fill",
