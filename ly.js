@@ -1359,6 +1359,7 @@ const 諸層 = [{
 	}
 },{
 	id:"自然區名", type:"symbol", source:"開放免費地圖", "source-layer": "park",
+	"minzoom": 8,
 	layout:{
 		"text-field": 語文候補列,
 		"text-font": 黑體,
@@ -1370,7 +1371,7 @@ const 諸層 = [{
 	},
 	paint: {
 		"text-color": "hsl(148, 30%, 5%)",
-		"text-opacity": ["interpolate", ["linear"], ["zoom"], 6,0.5, 7,1],
+		"text-opacity": ["interpolate", ["linear"], ["zoom"], 8,0.5, 9,1],
 		"text-halo-color": "hsl(148, 30%, 95%)",
 		"text-halo-width": 1.2
 	}
@@ -2119,7 +2120,7 @@ function 填層(){
 	"paint": {
 		"line-color": 色["一二三級路緣"],
 		"line-width": ["interpolate",["exponential", 1.5],["zoom"],
-			5,0.4, 6,0.6, 7,1.5, 18,26, 24,308
+			7,0, 8,0.6, 9,1.6, 11,6, 18,26, 24,308
 		]
 	}
 },{
@@ -2138,7 +2139,7 @@ function 填層(){
 			5,0, 7,1
 		],
 		"line-width": ["interpolate",["exponential", 1.5],["zoom"],
-			5,0.4, 6,0.6, 7,1.5, 18,26, 24,508
+			6,0, 7,1.5, 9,2.5, 11,6.5, 18,26, 24,508
 		]
 	}
 },{
