@@ -1387,6 +1387,9 @@ const 諸層 = [{
 		"text-rotation-alignment": "map",
 		"text-size": ["interpolate",["linear"],["zoom"],
 			9,10, 16,16
+		],
+		"text-letter-spacing": ["interpolate",["linear"],["zoom"],
+			13,0, 17,0.5
 		]
 	},
 	"paint": {
@@ -1406,6 +1409,9 @@ const 諸層 = [{
 		"text-rotation-alignment": "map",
 		"text-size": ["interpolate",["linear"],["zoom"],
 			13,12, 17,16
+		],
+		"text-letter-spacing": ["interpolate",["linear"],["zoom"],
+			13,0, 17,0.5
 		]
 	},
 	"paint": {
@@ -1425,6 +1431,9 @@ const 諸層 = [{
 		"text-rotation-alignment": "map",
 		"text-size": ["interpolate",["linear"],["zoom"],
 			13,12, 17,16
+		],
+		"text-letter-spacing": ["interpolate",["linear"],["zoom"],
+			14,0, 18,0.5
 		]
 	},
 	"paint": {
@@ -1444,6 +1453,9 @@ const 諸層 = [{
 		"text-rotation-alignment": "map",
 		"text-size": ["interpolate",["linear"],["zoom"],
 			15,13, 18,16
+		],
+		"text-letter-spacing": ["interpolate",["linear"],["zoom"],
+			15,0, 18,0.5
 		]
 	},
 	"paint": {
@@ -1496,6 +1508,9 @@ const 諸層 = [{
 		"text-rotation-alignment": "map",
 		"text-size": ["interpolate",["linear"],["zoom"],
 			8,10, 18,16
+		],
+		"text-letter-spacing": ["interpolate",["linear"],["zoom"],
+			13,0, 17,0.8
 		]
 	},
 	"paint": {
